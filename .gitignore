@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+Ai/
+
+# Local database
+*.db
+
+# Old downloads
+CareerCanvas-main/

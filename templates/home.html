@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Home | CareerCanvas{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Build your professional resume</h1>
+    <p>Enter your details once, get help writing them clearly, and view or print your resume.</p>
+    {% if 'user_id' in session %}
+        <a class="btn" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+    {% else %}
+        <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+        <a class="btn btn-outline" href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+</section>
+{% endblock %}

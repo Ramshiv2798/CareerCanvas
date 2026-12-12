@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Register' if mode == 'register' else 'Login' }} | CareerCanvas{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    {% if mode == 'register' %}
+        <h2>Create an account</h2>
+        <form method="post" action="{{ url_for('register') }}">
+            <label>Full name
+                <input type="text" name="name" required>
+            </label>
+            <label>Email
+                <input type="email" name="email" required>
+            </label>
+            <label>Password (min 6 characters)
+                <input type="password" name="password" minlength="6" required>
+            </label>
+            <button type="submit" class="btn">Register</button>
+        </form>
+        <p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+    {% else %}
+        <h2>Login</h2>
+        <form method="post" action="{{ url_for('login') }}">
+            <label>Email
+                <input type="email" name="email" required>
+            </label>
+            <label>Password
+                <input type="password" name="password" required>
+            </label>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <p><a href="{{ url_for('forgot_password') }}">Forgot password?</a></p>
+        <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CareerCanvas{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ session['name'] }}</h2>
+
+<div class="menu">
+    <a class="card" href="{{ url_for('resume_form') }}">
+        <h3>Edit resume</h3>
+        <p>Add or update your details.</p>
+    </a>
+    <a class="card" href="{{ url_for('resume_view') }}">
+        <h3>View resume</h3>
+        <p>{% if resume %}Preview and print your resume.{% else %}Nothing saved yet.{% endif %}</p>
+    </a>
+    <a class="card" href="{{ url_for('change_password') }}">
+        <h3>Change password</h3>
+        <p>Update your login password.</p>
+    </a>
+</div>
+{% endblock %}

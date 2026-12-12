@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Verify email | CareerCanvas{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <h2>Verify your email</h2>
+    <p>Enter the 6-digit code sent to <strong>{{ email }}</strong>. The code expires in 3 minutes.</p>
+
+    <form method="post" action="{{ url_for('verify_otp') }}">
+        <label>Verification code
+            <input type="text" name="otp" inputmode="numeric" pattern="[0-9]{6}"
+                   maxlength="6" required autofocus>
+        </label>
+        <button type="submit" class="btn">Verify</button>
+    </form>
+
+    <form method="post" action="{{ url_for('resend_otp') }}">
+        <button type="submit" class="btn btn-small btn-outline">Resend code</button>
+    </form>
+</div>
+{% endblock %}

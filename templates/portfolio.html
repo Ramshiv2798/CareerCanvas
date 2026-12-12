@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}{{ resume['full_name'] }} | Portfolio{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% include "_resume_body.html" %}
+</div>
+{% endblock %}

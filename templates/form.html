@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Resume details | CareerCanvas{% endblock %}
+
+{% macro field(name, label, value="", required=false, textarea=false, maxlength=200, placeholder="") -%}
+<label class="field">
+    <span>{{ label }}</span>
+    {% if textarea %}
+        <textarea name="{{ name }}" rows="3" maxlength="{{ maxlength }}" placeholder="{{ placeholder }}">{{ value }}</textarea>
+    {% else %}
+        <input type="text" name="{{ name }}" value="{{ value }}" maxlength="{{ maxlength }}"
+               placeholder="{{ placeholder }}" {% if required %}required{% endif %}>
+    {% endif %}
+</label>
+{%- endmacro %}
+
+{% block content %}
+<div class="card wide">
+    <h2>Personal details</h2>
+    <form method="post" action="{{ url_for('resume_form') }}">
+        <div class="form-grid">
+            {{ field("full_name", "Full name", resume.get('full_name', ''), required=true, maxlength=100) }}
+            {{ field("headline", "Headline", resume.get('headline', ''), maxlength=150, placeholder="e.g. Python Full Stack Developer") }}
+            {{ field("phone", "Phone", resume.get('phone', ''), maxlength=30) }}
+            {{ field("location", "Location", resume.get('location', ''), maxlength=100) }}
+
+            <label class="field full">
+                <span>Summary</span>
+                <textarea name="summary" rows="4" maxlength="2000">{{ resume.get('summary', '') }}</textarea>
+            </label>
+
+            <label class="field">
+                <span>Template</span>
+                <select name="template">
+                    {% for t in ['classic', 'modern', 'minimal'] %}
+                        <option value="{{ t }}" {% if resume.get('template', 'classic') == t %}selected{% endif %}>{{ t|capitalize }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn">Save details</button>
+        </div>
+    </form>
+</div>
+
+{% for key, spec in specs.items() %}
+<div class="card wide">
+    <h2>{{ spec.label }}</h2>
+
+    {% if sections[key] %}
+        <ul class="entry-list">
+        {% for item in sections[key] %}
+            <li>
+                <span>
+                    {% for c in spec.cols if c != 'description' and item[c] %}
+                        {{ item[c] }}{% if not loop.last %} · {% endif %}
+                    {% endfor %}
+                </span>
+                <form method="post" action="{{ url_for('delete_section_item', section=key, item_id=item['id']) }}" class="inline-form">
+                    <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">No {{ spec.label|lower }} added yet.</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('add_section_item', section=key) }}" class="section-add">
+        <h3>Add {{ spec.label|lower }}</h3>
+        <div class="form-grid">
+            {% for name, label in spec.fields %}
+                {% if name == 'description' %}
+                    {{ field(name, label, textarea=true, maxlength=2000) }}
+                {% else %}
+                    {{ field(name, label, required=(name == spec.required)) }}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn-small">Add {{ spec.label|lower }}</button>
+        </div>
+    </form>
+</div>
+{% endfor %}
+{% endblock %}

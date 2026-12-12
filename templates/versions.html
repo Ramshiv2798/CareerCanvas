@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Versions | CareerCanvas{% endblock %}
+
+{% block content %}
+<div class="card wide">
+    <h2>Saved versions</h2>
+    <p class="muted">A copy is saved before each change. The latest 20 are kept. Times are UTC.</p>
+    {% if versions %}
+        <ul class="entry-list">
+        {% for v in versions %}
+            <li>
+                <span>{{ v['created_at'] }}</span>
+                <form method="post" action="{{ url_for('restore_version', version_id=v['id']) }}" class="inline-form">
+                    <button type="submit" class="btn btn-small btn-outline">Restore</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">No saved versions yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

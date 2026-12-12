@@ -1,0 +1,78 @@
+<div class="resume-paper tpl-{{ resume['template'] or 'classic' }}">
+    <h1>{{ resume['full_name'] }}</h1>
+    {% if resume['headline'] %}<p class="headline">{{ resume['headline'] }}</p>{% endif %}
+    {% set contact = [email, resume['phone'], resume['location']] | select | join(' | ') %}
+    {% if contact %}<p class="contact">{{ contact }}</p>{% endif %}
+
+    {% if resume['summary'] %}
+    <h2>Summary</h2>
+    <p class="lines">{{ resume['summary'] }}</p>
+    {% endif %}
+
+    {% if sections['experience'] %}
+    <h2>Experience</h2>
+    {% for item in sections['experience'] %}
+    <div class="entry">
+        <p class="entry-title">{{ [item['role'], item['company']] | select | join(' at ') }}</p>
+        {% set when = [item['start_date'], item['end_date']] | select | join(' – ') %}
+        {% set meta = [when, item['location']] | select | join(' · ') %}
+        {% if meta %}<p class="entry-meta">{{ meta }}</p>{% endif %}
+        {% if item['description'] %}
+        <ul>
+            {% for line in item['description'].splitlines() if line.strip() %}
+                <li>{{ line.strip() }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if sections['education'] %}
+    <h2>Education</h2>
+    {% for item in sections['education'] %}
+    <div class="entry">
+        <p class="entry-title">{{ item['school'] }}</p>
+        {% set degree = [item['degree'], item['field']] | select | join(' in ') %}
+        {% set years = [item['start_year'], item['end_year']] | select | join(' – ') %}
+        {% set meta = [degree, years] | select | join(' · ') %}
+        {% if meta %}<p class="entry-meta">{{ meta }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if sections['projects'] %}
+    <h2>Projects</h2>
+    {% for item in sections['projects'] %}
+    <div class="entry">
+        <p class="entry-title">{{ item['title'] }}</p>
+        {% if item['technologies'] %}<p class="entry-meta">{{ item['technologies'] }}</p>{% endif %}
+        {% if item['description'] %}
+        <ul>
+            {% for line in item['description'].splitlines() if line.strip() %}
+                <li>{{ line.strip() }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% if item['url'] %}<p class="entry-meta"><a href="{{ item['url'] }}" target="_blank" rel="noopener noreferrer">{{ item['url'] }}</a></p>{% endif %}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if sections['certifications'] %}
+    <h2>Certifications</h2>
+    {% for item in sections['certifications'] %}
+    <div class="entry">
+        <p class="entry-title">{{ item['name'] }}</p>
+        {% set meta = [item['issuer'], item['issued_on']] | select | join(' · ') %}
+        {% if meta %}<p class="entry-meta">{{ meta }}</p>{% endif %}
+        {% if item['url'] %}<p class="entry-meta"><a href="{{ item['url'] }}" target="_blank" rel="noopener noreferrer">View certificate</a></p>{% endif %}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if sections['skills'] %}
+    <h2>Skills</h2>
+    <p>{% for s in sections['skills'] %}{{ s['name'] }}{% if s['level'] %} ({{ s['level'] }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    {% endif %}
+</div>
